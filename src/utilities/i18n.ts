@@ -227,6 +227,8 @@ const resources = {
       noCompanyFoundForSubUser: "No company found for user",
       emailDocAlreadyRegistered: "Document or email already registered",
       subUserPasswordIsDocument: "User's password is their document",
+      subUserCredentialsSentByEmail:
+        "Credentials have been sent to the subuser's email",
       cantAssignAdmintoSubUser: "Can't assign Admin role to subuser",
       subUserNotFoundInAnyCompany: "Subuser not found in any company",
       profileDoesNotExist: "Perfil doesn't exist",
@@ -848,6 +850,8 @@ const resources = {
       noCompanyFoundForSubUser: "No se encontró la empresa para el usuario",
       emailDocAlreadyRegistered: "Documento o email ya registrado",
       subUserPasswordIsDocument: "La contraseña del usuario es su documento",
+      subUserCredentialsSentByEmail:
+        "Las credenciales han sido enviadas al correo del subusuario",
       cantAssignAdmintoSubUser:
         "No se puede asignar rol de administrador a subusuario",
       subUserNotFoundInAnyCompany:

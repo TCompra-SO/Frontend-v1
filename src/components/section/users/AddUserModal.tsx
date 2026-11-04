@@ -218,7 +218,7 @@ export default function AddUserModal(props: AddUserModalProps) {
   function registerSubUserSuccess() {
     showNotification(
       "success",
-      `${t("registerUserSuccess")}. ${t("subUserPasswordIsDocument")}`
+      `${t("registerUserSuccess")}. ${t("subUserCredentialsSentByEmail")}`
     );
     props.onSuccess?.();
     props.onClose();
