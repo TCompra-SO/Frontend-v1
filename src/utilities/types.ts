@@ -521,7 +521,7 @@ export type OnChangePageAndPageSizeTypeParams = {
 };
 
 export type OnChangePageAndPageSizeType = (
-  params: OnChangePageAndPageSizeTypeParams
+  params: OnChangePageAndPageSizeTypeParams,
 ) => void;
 
 export enum SocketChangeType {
@@ -547,6 +547,8 @@ export enum SystemNotificationType {
   FINISH_REQUIREMENT = 7,
   SELECT_OFFER = 8,
   RECEIVED_DOCS_FOR_CERT = 9,
+  VALIDATE_SALE = 10,
+  INVALIDATE_SALE = 11,
 }
 
 export enum NotificationType {

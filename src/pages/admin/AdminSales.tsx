@@ -226,10 +226,10 @@ export default function AdminSales() {
   function handleOnButtonClick(action: Action, requirement: Requirement) {
     switch (action) {
       case Action.VALIDATE:
-        validateSale(requirement.key, true);
+        validateSale(requirement, true);
         break;
       case Action.INVALIDATE:
-        validateSale(requirement.key, false);
+        validateSale(requirement, false);
         break;
       case Action.SHOW_OFFERS:
         getOffersByRequirementId(

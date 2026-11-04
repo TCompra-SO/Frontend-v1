@@ -12,37 +12,43 @@ import { useEffect, useState } from "react";
 
 type SystemNotificationMap = {
   [SystemNotificationType.MAKE_OFFER]: (
-    reqName: string
+    reqName: string,
   ) => BasicNotificationData;
   [SystemNotificationType.SELECT_OFFER]: (
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.CANCEL_MY_OFFER]: (
     reqName: string,
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.CANCEL_AN_OFFER]: (
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.FINISH_OFFER]: (
     confirmation: boolean,
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.FINISH_REQUIREMENT]: (
     confirmation: boolean,
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.DISPUTE_OFFER_CREATOR]: (
-    offerName: string
+    offerName: string,
   ) => BasicNotificationData;
   [SystemNotificationType.DISPUTE_REQ_CREATOR]: (
     reqName: string,
-    type: RequirementType
+    type: RequirementType,
   ) => BasicNotificationData;
   [SystemNotificationType.CERTIFICATE_COMPANY]: (
-    rejected: boolean
+    rejected: boolean,
   ) => BasicNotificationData;
   [SystemNotificationType.RECEIVED_DOCS_FOR_CERT]: () => BasicNotificationData;
+  [SystemNotificationType.VALIDATE_SALE]: (
+    saleName: string,
+  ) => BasicNotificationData;
+  [SystemNotificationType.INVALIDATE_SALE]: (
+    saleName: string,
+  ) => BasicNotificationData;
 };
 
 export default function useSystemNotification() {
@@ -51,14 +57,14 @@ export default function useSystemNotification() {
   const [senderName, setSenderName] = useState(
     `${userSenderName}${
       userSenderName !== mainSenderName ? ` (${mainSenderName})` : ""
-    }`
+    }`,
   );
 
   useEffect(() => {
     setSenderName(
       `${userSenderName}${
         userSenderName !== mainSenderName ? ` (${mainSenderName})` : ""
-      }`
+      }`,
     );
   }, [mainSenderName, userSenderName]);
 
@@ -92,22 +98,22 @@ export default function useSystemNotification() {
         type === RequirementType.GOOD
           ? `Envío ${confirmation ? "confirmado" : "no realizado"}`
           : type === RequirementType.SERVICE
-          ? `Servicio ${confirmation ? "realizado" : "no realizado"}`
-          : `Recepción ${confirmation ? "confirmada" : "no confirmada"}`,
+            ? `Servicio ${confirmation ? "realizado" : "no realizado"}`
+            : `Recepción ${confirmation ? "confirmada" : "no confirmada"}`,
       body:
         type === RequirementType.GOOD
           ? `${senderName} indicó que ${
               confirmation ? "" : "no"
             } envió su requerimiento.`
           : type === RequirementType.SERVICE
-          ? `${senderName} indicó que ${
-              confirmation ? "prestó" : "no prestó"
-            } el servicio.`
-          : `${senderName} ${
-              confirmation
-                ? "confirmó la recepción del requerimiento."
-                : "indicó que no recibió el requerimiento"
-            }`,
+            ? `${senderName} indicó que ${
+                confirmation ? "prestó" : "no prestó"
+              } el servicio.`
+            : `${senderName} ${
+                confirmation
+                  ? "confirmó la recepción del requerimiento."
+                  : "indicó que no recibió el requerimiento"
+              }`,
       action: Action.VIEW_REQUIREMENT,
     }),
 
@@ -140,8 +146,8 @@ export default function useSystemNotification() {
         type === RequirementType.GOOD
           ? `Recepción ${confirmation ? "confirmada" : "no confirmada"}`
           : type === RequirementType.SERVICE
-          ? `Servicio ${confirmation ? "realizado" : "no realizado"}`
-          : `Envío ${confirmation ? "confirmado" : "no confirmado"}`,
+            ? `Servicio ${confirmation ? "realizado" : "no realizado"}`
+            : `Envío ${confirmation ? "confirmado" : "no confirmado"}`,
       body:
         type === RequirementType.GOOD
           ? `${senderName} ${
@@ -150,12 +156,12 @@ export default function useSystemNotification() {
                 : "indicó que no recibió el requerimiento"
             } `
           : type === RequirementType.SERVICE
-          ? `${senderName} indicó que el servicio ${
-              confirmation ? "" : "no"
-            } fue realizado.`
-          : `${senderName} indicó que ${
-              confirmation ? "" : "no"
-            } envió su requerimiento.`,
+            ? `${senderName} indicó que el servicio ${
+                confirmation ? "" : "no"
+              } fue realizado.`
+            : `${senderName} indicó que ${
+                confirmation ? "" : "no"
+              } envió su requerimiento.`,
       action: Action.VIEW_OFFER,
     }),
 
@@ -172,10 +178,21 @@ export default function useSystemNotification() {
       body: `${senderName} ha enviado documentos para ser certificado.`,
       action: Action.VIEW_CERTIFICATION,
     }),
+    [SystemNotificationType.VALIDATE_SALE]: (saleName) => ({
+      title: `Liquidación aprobada`,
+      body: `Tu liquidación "${saleName}" fue aprobada y ya es visible en la plataforma.`,
+      action: Action.VIEW_REQUIREMENT,
+    }),
+
+    [SystemNotificationType.INVALIDATE_SALE]: (saleName) => ({
+      title: `Liquidación rechazada`,
+      body: `Tu liquidación "${saleName}" fue rechazada por el administrador.`,
+      action: Action.VIEW_REQUIREMENT,
+    }),
   };
 
   function getSystemNotification<T extends SystemNotificationType>(
-    type: T
+    type: T,
   ): SystemNotificationMap[T] {
     return notifications[type];
   }

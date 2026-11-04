@@ -5,7 +5,7 @@ export function getNotificationsService(
   mainUserId: string,
   userId: string,
   page: number,
-  pageSize: number
+  pageSize: number,
 ): HttpService {
   return {
     url: `${import.meta.env.VITE_API_BASE_URL}${ApiMainRoutes.notification}${
@@ -35,3 +35,9 @@ export function getUnreadNotificationsCounterService(): HttpService {
     cookieAllowed: true,
   };
 }
+
+export const sendNotificationService = (): HttpService => ({
+  url: `${import.meta.env.VITE_API_BASE_URL}notification/send`,
+  type: "sendNotification",
+  cookieAllowed: true,
+});
