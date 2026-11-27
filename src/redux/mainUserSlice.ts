@@ -21,7 +21,7 @@ export const mainUserSlice = createSlice({
   initialState: mainUserInitialState,
   reducers: {
     setMainUser: (state, action: { payload: BaseUser; type: string }) => {
-      state.typeEntity = action.payload.typeEntity;
+      state.typeEntity = action.payload.typeEntity ?? EntityType.COMPANY;
       state.name = action.payload.name;
       state.email = action.payload.email;
       state.uid = action.payload.uid;
@@ -30,7 +30,7 @@ export const mainUserSlice = createSlice({
       state.sellerScore = action.payload.sellerScore;
       state.customerCount = action.payload.customerCount;
       state.sellerCount = action.payload.sellerCount;
-      state.typeEntity = action.payload.typeEntity;
+      state.typeEntity = action.payload.typeEntity ?? EntityType.COMPANY;
       state.document = action.payload.document;
       state.image = action.payload.image;
       state.categories = action.payload.categories ?? [];

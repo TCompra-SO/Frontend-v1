@@ -11,7 +11,7 @@ export const loginUser = createAsyncThunk(
   async (subUser: BaseUser, { dispatch }) => {
     dispatch(setBaseUser(subUser));
     dispatch(setIsLoggedIn(true));
-  }
+  },
 );
 
 export const userInitialState: UserState = {
@@ -58,7 +58,7 @@ export const userSlice = createSlice({
       state.sellerScore = action.payload.sellerScore;
       state.customerCount = action.payload.customerCount;
       state.sellerCount = action.payload.sellerCount;
-      state.typeEntity = action.payload.typeEntity;
+      state.typeEntity = action.payload.typeEntity ?? EntityType.PERSON;
       state.document = action.payload.document;
       state.image = action.payload.image;
       state.categories = action.payload.categories ?? [];
@@ -88,13 +88,13 @@ export const userSlice = createSlice({
       action: {
         payload: string | undefined;
         type: string;
-      }
+      },
     ) => {
       state.image = action.payload;
     },
     setIsSystemAdmin: (
       state,
-      action: { payload: boolean | undefined; type: string }
+      action: { payload: boolean | undefined; type: string },
     ) => {
       state.isSystemAdmin = action.payload;
     },
